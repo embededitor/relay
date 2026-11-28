@@ -1,0 +1,14 @@
+{
+	"name": "embed-editor-relay",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"start": "node index.js"
+	},
+	"dependencies": {
+		"@embededitor/relay": "^0.2.0"
+	}
+}

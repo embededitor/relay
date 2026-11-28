@@ -1,0 +1,21 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-10-12",
+	// the relay's Durable Object, one per link: the class the Worker exports, under the binding the relay reads
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "EditorSession",
+				"name": "EDITOR_SESSION"
+			}
+		]
+	},
+	"main": "src/index.ts",
+	"migrations": [
+		{
+			"new_sqlite_classes": ["EditorSession"],
+			"tag": "v1"
+		}
+	],
+	"name": "embed-editor-relay"
+}

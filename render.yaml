@@ -1,0 +1,10 @@
+# Render's blueprint for the Node template. Render reads it from the repository's root, so it sits here and points at the template's folder. It is not in package.json's "files": the npm package doesn't carry it.
+services:
+  - type: web
+    name: embed-editor-relay
+    runtime: node
+    rootDir: templates/node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: "off"

@@ -1,0 +1,15 @@
+{
+	"name": "embed-editor-relay",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev"
+	},
+	"dependencies": {
+		"@embededitor/relay": "^0.2.0"
+	},
+	"devDependencies": {
+		"wrangler": "^4.159.0"
+	}
+}

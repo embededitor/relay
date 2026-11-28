@@ -1,0 +1,64 @@
+{
+	"name": "@embededitor/relay",
+	"type": "module",
+	"version": "0.1.0",
+	"description": "Embed Editor's agent link relay, to run on your own server, on Node or on Cloudflare Workers: your users' AI agent edits the photo open in your editor, through your own address.",
+	"license": "MIT",
+	"homepage": "https://docs.embededitor.com/agent-link/relay",
+	"keywords": [
+		"embed-editor",
+		"photo-editor",
+		"mcp",
+		"ai-agent",
+		"relay",
+		"hono",
+		"cloudflare-workers",
+		"durable-objects"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/node/index.d.ts",
+			"default": "./dist/node/index.js"
+		},
+		"./cloudflare": {
+			"types": "./dist/cloudflare/index.d.ts",
+			"default": "./dist/cloudflare/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"templates",
+		"CHANGELOG.md",
+		"LICENSE.md",
+		"README.md"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p src/cloudflare/tsconfig.build.json",
+		"lint": "eslint . --fix",
+		"prepack": "yarn build",
+		"release": "vitest --run && npm publish --@embededitor:registry=https://registry.npmjs.org/",
+		"test": "vitest --run",
+		"typecheck": "tsc && tsc -p src/cloudflare"
+	},
+	"dependencies": {
+		"@hono/node-server": "^2.1.6",
+		"@modelcontextprotocol/sdk": "1.32.2",
+		"@types/ws": "^8.18.2",
+		"hono": "^4.13.17",
+		"lodash": "^4.17.21",
+		"ws": "^8.21.0"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261112.1",
+		"@types/lodash": "^4.17.25",
+		"@types/node": "^24.0.10",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.1"
+	}
+}

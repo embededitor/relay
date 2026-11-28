@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"declaration": true,
+		"noEmit": false,
+		"outDir": "dist",
+		"rootDir": "src"
+	},
+	"exclude": ["src/**/*.spec.ts", "src/cloudflare"],
+	"extends": "./tsconfig.json",
+	"include": ["src"]
+}
