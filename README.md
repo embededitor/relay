@@ -12,8 +12,6 @@ You don't need it to use the agent link: every editor links through Embed Editor
 
 **Docs:** [Your Own Relay](https://docs.embededitor.com/agent-link/relay), step by step · [Agent Link](https://docs.embededitor.com/agent-link/overview) · [Protocol](https://docs.embededitor.com/agent-link/protocol)
 
-> **Prototype.** The agent link isn't in a released edition yet, and this package may change before it is.
-
 ## Install
 
 ```bash
