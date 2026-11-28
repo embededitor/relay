@@ -1,7 +1,7 @@
 {
 	"name": "@embededitor/relay",
 	"type": "module",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Embed Editor's agent link relay, to run on your own server, on Node or on Cloudflare Workers: your users' AI agent edits the photo open in your editor, through your own address.",
 	"license": "MIT",
 	"homepage": "https://docs.embededitor.com/agent-link/relay",
