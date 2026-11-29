@@ -2,6 +2,12 @@
 
 Every change to `@embededitor/relay`, newest first.
 
+## [Unreleased]
+
+### Changed
+
+- The package's homepage and READMEs link to the docs' MCP pages, at `docs.embededitor.com/mcp/`, and name the feature MCP.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added

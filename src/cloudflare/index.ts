@@ -1,5 +1,5 @@
-// @embededitor/relay on Cloudflare Workers: Embed Editor's agent link relay, each link a Durable Object (README.md,
-// https://docs.embededitor.com/agent-link/relay). On Node, @embededitor/relay
+// @embededitor/relay on Cloudflare Workers: Embed Editor's MCP relay, each link a Durable Object (README.md,
+// https://docs.embededitor.com/mcp/relay). On Node, @embededitor/relay
 import access from '../core/access.js';
 import cloudflare, { EditorSession } from './relay.js';
 import requestBody from '../core/request-body.js';

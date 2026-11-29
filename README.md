@@ -1,16 +1,16 @@
 # @embededitor/relay
 
-The relay of [Embed Editor](https://embededitor.com)'s agent link, to run on your own server: on Node, or on Cloudflare Workers.
+The relay of [Embed Editor](https://embededitor.com)'s MCP, to run on your own server: on Node, or on Cloudflare Workers.
 
-With the agent link, your users' own AI agent (Claude, ChatGPT, Codex, Cursor) edits the photo open in your editor. They copy a link from the editor, paste it into their agent with a request ("blur the faces"), and watch each change land. The relay is the small server in between: the editor connects to it, the agent calls it over MCP, and it passes each call to the editor and the answer back. It keeps no photo and no call.
+With MCP, your users' own AI agent (Claude, ChatGPT, Codex, Cursor) edits the photo open in your editor. They copy a link from the editor, paste it into their agent with a request ("blur the faces"), and watch each change land. The relay is the small server in between: the editor connects to it, the agent calls it over MCP, and it passes each call to the editor and the answer back. It keeps no photo and no call.
 
-You don't need it to use the agent link: every editor links through Embed Editor's relay, at `https://agent.embededitor.com`. Run your own when:
+You don't need it to use MCP: every editor links through Embed Editor's relay, at `https://agent.embededitor.com`. Run your own when:
 
 - the link and How to Connect must show your own address (a white-label editor);
 - only your signed-in users may make a link;
 - the agent's calls must pass only through your own servers.
 
-**Docs:** [Your Own Relay](https://docs.embededitor.com/agent-link/relay), step by step · [Agent Link](https://docs.embededitor.com/agent-link/overview) · [Protocol](https://docs.embededitor.com/agent-link/protocol)
+**Docs:** [Your Own Relay](https://docs.embededitor.com/mcp/relay), step by step · [MCP](https://docs.embededitor.com/mcp/overview) · [Protocol](https://docs.embededitor.com/mcp/protocol)
 
 ## Install
 
@@ -42,7 +42,7 @@ relay.listen(8788);
 Then:
 
 1. Put the relay at a public HTTPS address of its own, like `https://agent.shop.example.com`, behind your reverse proxy or hosting platform. It needs WebSockets.
-2. Give your editor that address, with the agent link on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`.
+2. Give your editor that address, with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`.
 3. Connect your agent to `https://agent.shop.example.com/mcp`. In Claude Code: `claude mcp add --transport http photo-editor https://agent.shop.example.com/mcp`. The editor's **How to Connect** shows your users the same steps.
 
 ## On Cloudflare Workers
@@ -96,7 +96,7 @@ The buttons start from the templates in the public repository, [`embededitor/rel
 
 With no page in `allowedOrigins` and no `agentSessionSecret`, the relay makes no link. With `'*'`, any site's editor makes one through your relay, and each link holds a Durable Object on Cloudflare, or memory on Node, until it ends. The relay counts no requests: if you open it to every page, put a check of your own in front of `POST /sessions` (`relay.access` and `readJson` are for that), or a rate limit at your proxy or host.
 
-For links made by your backend, for signed-in users only, with the editor's `onAgentLink`, see [Only Signed-In Users](https://docs.embededitor.com/agent-link/relay#only-signed-in-users).
+For links made by your backend, for signed-in users only, with the editor's `onAgentLink`, see [Only Signed-In Users](https://docs.embededitor.com/mcp/relay#only-signed-in-users).
 
 ## In Your Own Server
 
@@ -135,7 +135,7 @@ The relay answers at the root of its address, so give it a host of its own. Ever
 | A message from the editor (a whole-photo screenshot is about 113 KB) | 8 MiB on Node, 32 MiB on Cloudflare |
 | The editor's commands and its text for the agent, counted as a Durable Object stores them, two bytes a character (the Full's are about 82,000 characters, so about 170 KB): a larger list is dropped, and the agent keeps the last one | 1 MiB |
 
-<!-- the Full's commands and text, 81,653 characters (the list's 70,969 and the text's 10,684), 163,306 bytes so counted, on 2026-11-26 at ai-mcp's 08ecdaaa, rounded up to two significant digits: docs/agent-link/protocol.mdx's list_commands -->
+<!-- the Full's commands and text, 81,653 characters (the list's 70,969 and the text's 10,684), 163,306 bytes so counted, on 2026-11-26 at ai-mcp's 08ecdaaa, rounded up to two significant digits: docs/mcp/protocol.mdx's list_commands -->
 
 The relay keeps only each link token's SHA-256. Its log names each command (as JSON, so a name is one token on its line), its time and its size, never the token or what a call carried.
 

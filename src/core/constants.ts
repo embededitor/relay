@@ -1,4 +1,4 @@
-// The relay's numbers and words, the protocol's (docs/agent-link/protocol.mdx), the same on every platform
+// The relay's numbers and words, the protocol's (docs/mcp/protocol.mdx), the same on every platform
 
 // what list_commands answers before the editor's commands: how to work on the person's photo with them, and how to run them
 const AGENT_GUIDE = [
@@ -19,7 +19,7 @@ const ENDED_KEPT = 60 * 60_000;
 const LINK_LIFETIME = 2 * 60 * 60_000;
 // the most the editor's commands and its text for the agent take, in bytes as a Durable Object stores them (two a UTF-16
 // unit at most), under the 2 MB a value holds: the Full's 46 commands and its text are about 82,000 characters
-// (docs/agent-link/protocol.mdx, list_commands, measured on 2026-11-26 at ai-mcp's 08ecdaaa: the list's 70,969 and the
+// (docs/mcp/protocol.mdx, list_commands, measured on 2026-11-26 at ai-mcp's 08ecdaaa: the list's 70,969 and the
 // text's 10,684), so about 170 KB counted so
 const MAX_COMMANDS = 1024 * 1024;
 // what a call answers when its link isn't an editor's link at all

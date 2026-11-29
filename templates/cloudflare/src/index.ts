@@ -1,6 +1,6 @@
 import { createRelay, EditorSession } from '@embededitor/relay/cloudflare';
 
-// Embed Editor's agent link relay on Cloudflare Workers. Set its three settings (README.md), then deploy
+// Embed Editor's MCP relay on Cloudflare Workers. Set its three settings (README.md), then deploy
 const relay = createRelay({
 	// what your backend sends as `Authorization: Bearer <secret>` to make a link; null, no backend makes one
 	agentSessionSecret: null,

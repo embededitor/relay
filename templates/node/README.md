@@ -1,8 +1,8 @@
 # Embed Editor relay on Node
 
-A ready server for the relay of [Embed Editor](https://embededitor.com)'s agent link, from [`@embededitor/relay`](https://www.npmjs.com/package/@embededitor/relay): your users' AI agent edits the photo open in your editor, through your own address. It runs on Node 20 or later, on any host that runs a Node app with WebSockets.
+A ready server for the relay of [Embed Editor](https://embededitor.com)'s MCP, from [`@embededitor/relay`](https://www.npmjs.com/package/@embededitor/relay): your users' AI agent edits the photo open in your editor, through your own address. It runs on Node 20 or later, on any host that runs a Node app with WebSockets.
 
-**Docs:** [Your Own Relay](https://docs.embededitor.com/agent-link/relay) · [Protocol](https://docs.embededitor.com/agent-link/protocol)
+**Docs:** [Your Own Relay](https://docs.embededitor.com/mcp/relay) · [Protocol](https://docs.embededitor.com/mcp/protocol)
 
 ## Deploy
 
@@ -26,7 +26,7 @@ It needs `@embededitor/relay` on npm. The button reads `render.yaml` at the root
    - **Anywhere else:** `npm install` and `npm start`, behind your reverse proxy, which must pass WebSockets on.
 
    Both hosts give the app its port in `PORT`, which `index.js` listens on. Run one instance: every link lives in the process's memory.
-4. Give your editor the relay's address with the agent link on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
+4. Give your editor the relay's address with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
 
 ## What's in it
 

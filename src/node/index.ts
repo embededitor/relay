@@ -1,5 +1,5 @@
-// @embededitor/relay on Node: Embed Editor's agent link relay, to run on your own server (README.md,
-// https://docs.embededitor.com/agent-link/relay). On Cloudflare Workers, @embededitor/relay/cloudflare
+// @embededitor/relay on Node: Embed Editor's MCP relay, to run on your own server (README.md,
+// https://docs.embededitor.com/mcp/relay). On Cloudflare Workers, @embededitor/relay/cloudflare
 import access from '../core/access.js';
 import node from './relay.js';
 import requestBody from '../core/request-body.js';

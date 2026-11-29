@@ -1,8 +1,8 @@
 # Embed Editor relay on Cloudflare Workers
 
-A ready Worker for the relay of [Embed Editor](https://embededitor.com)'s agent link, from [`@embededitor/relay`](https://www.npmjs.com/package/@embededitor/relay): your users' AI agent edits the photo open in your editor, through your own address. Each link is a Durable Object, so it runs on any number of Cloudflare's machines with nothing else to set up.
+A ready Worker for the relay of [Embed Editor](https://embededitor.com)'s MCP, from [`@embededitor/relay`](https://www.npmjs.com/package/@embededitor/relay): your users' AI agent edits the photo open in your editor, through your own address. Each link is a Durable Object, so it runs on any number of Cloudflare's machines with nothing else to set up.
 
-**Docs:** [Your Own Relay](https://docs.embededitor.com/agent-link/relay) · [Protocol](https://docs.embededitor.com/agent-link/protocol)
+**Docs:** [Your Own Relay](https://docs.embededitor.com/mcp/relay) · [Protocol](https://docs.embededitor.com/mcp/protocol)
 
 ## Deploy
 
@@ -26,7 +26,7 @@ It needs `@embededitor/relay` on npm. Or set it up by hand:
    npm run deploy
    ```
 
-4. Give your editor the relay's address with the agent link on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
+4. Give your editor the relay's address with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
 
 ## What's in it
 
