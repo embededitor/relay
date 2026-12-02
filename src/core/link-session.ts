@@ -259,7 +259,7 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		const message: unknown = json.parse(text);
 		const type: unknown = _.get(message, 'type');
 
-		if (type === 'result') {
+		if (type === 'RESULT') {
 			const id: unknown = _.get(message, 'id');
 
 			if (!_.isString(id)) {
@@ -304,7 +304,7 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		const listed: unknown = _.get(message, 'commands');
 		const told: unknown = _.get(message, 'guide');
 
-		if (!record || !tag || record.socket !== tag || type !== 'commands' || !_.isArray(listed)) {
+		if (!record || !tag || record.socket !== tag || type !== 'COMMANDS' || !_.isArray(listed)) {
 			return;
 		}
 

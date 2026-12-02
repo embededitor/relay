@@ -7,7 +7,7 @@
 		"dev": "wrangler dev"
 	},
 	"dependencies": {
-		"@embededitor/relay": "^0.2.0"
+		"@embededitor/relay": "^0.3.0"
 	},
 	"devDependencies": {
 		"wrangler": "^4.159.0"

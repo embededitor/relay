@@ -119,10 +119,10 @@ describe('src/node/relay', () => {
 				const message: { id?: string; type?: string } = text === 'pong' ? {} : JSON.parse(text);
 
 				if (message.type === 'CALL') {
-					editor.socket.send(JSON.stringify({ content: [{ text: '{"width":3000}', type: 'text' }], id: message.id, isError: false, type: 'result' }));
+					editor.socket.send(JSON.stringify({ content: [{ text: '{"width":3000}', type: 'text' }], id: message.id, isError: false, type: 'RESULT' }));
 				}
 			});
-			editor.socket.send(JSON.stringify({ commands: [{ description: 'The size.', inputSchema: { type: 'object' }, name: 'read_size' }], type: 'commands' }));
+			editor.socket.send(JSON.stringify({ commands: [{ description: 'The size.', inputSchema: { type: 'object' }, name: 'read_size' }], type: 'COMMANDS' }));
 			// the commands reach the relay on the socket, the agent's call over HTTP: listed once they landed
 			await expect
 				.poll(async () => {

@@ -9,6 +9,6 @@
 		"start": "node index.js"
 	},
 	"dependencies": {
-		"@embededitor/relay": "^0.2.0"
+		"@embededitor/relay": "^0.3.0"
 	}
 }

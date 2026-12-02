@@ -12,7 +12,7 @@ const COMMANDS = [{ description: 'The size.', inputSchema: { type: 'object' }, n
 // the CALL the socket `heard` heard last, answered with `text` on `socket` (the same one, or a newer)
 const answer = async ({ heard, session, socket, text }: { heard: FakeSocket; session: LinkSession<FakeSocket>; socket: FakeSocket; text: string }) => {
 	const call = _.last(heard.heard());
-	const message = { content: [{ text, type: 'text' }], id: call?.id, isError: false, type: 'result' };
+	const message = { content: [{ text, type: 'text' }], id: call?.id, isError: false, type: 'RESULT' };
 
 	await session.readMessage({ socket, text: JSON.stringify(message) });
 };
@@ -299,15 +299,15 @@ describe('src/core/link-session', () => {
 
 				const socket = await connect();
 
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: '## When you annotate', type: 'commands' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: '## When you annotate', type: 'COMMANDS' }) });
 
 				const told = await session.list();
 
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: '', type: 'commands' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: '', type: 'COMMANDS' }) });
 
 				const none = await session.list();
 
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, type: 'commands' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, type: 'COMMANDS' }) });
 
 				const older = await session.list();
 
@@ -325,7 +325,7 @@ describe('src/core/link-session', () => {
 
 				const socket = await connect();
 
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, type: 'commands' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, type: 'COMMANDS' }) });
 				await session.list();
 				await session.list();
 
@@ -365,10 +365,10 @@ describe('src/core/link-session', () => {
 				const first = await connect();
 				const second = await connect();
 				const frames = [
-					{ socket: second, text: JSON.stringify({ content: [], id: 'gone', isError: false, type: 'result' }) },
-					{ socket: first, text: JSON.stringify({ commands: COMMANDS, type: 'commands' }) },
+					{ socket: second, text: JSON.stringify({ content: [], id: 'gone', isError: false, type: 'RESULT' }) },
+					{ socket: first, text: JSON.stringify({ commands: COMMANDS, type: 'COMMANDS' }) },
 					{ socket: second, text: 'not json' },
-					{ socket: second, text: JSON.stringify({ commands: 'read_size', type: 'commands' }) }
+					{ socket: second, text: JSON.stringify({ commands: 'read_size', type: 'COMMANDS' }) }
 				];
 
 				for (const frame of frames) {
@@ -377,7 +377,7 @@ describe('src/core/link-session', () => {
 
 				const ignored = _.get(saved(), 'commands');
 
-				await session.readMessage({ socket: second, text: JSON.stringify({ commands: COMMANDS, type: 'commands' }) });
+				await session.readMessage({ socket: second, text: JSON.stringify({ commands: COMMANDS, type: 'COMMANDS' }) });
 
 				expect([ignored, _.get(saved(), 'commands')]).toEqual(['[]', JSON.stringify(COMMANDS)]);
 			});
@@ -392,7 +392,7 @@ describe('src/core/link-session', () => {
 				const ran = session.run({ input: {}, name: 'read_size' });
 
 				await flush();
-				await session.readMessage({ socket, text: JSON.stringify({ content: [{ text: 'Forged.', type: 'text' }], id, isError: false, type: 'result' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ content: [{ text: 'Forged.', type: 'text' }], id, isError: false, type: 'RESULT' }) });
 				await answer({ heard: socket, session, socket, text: '{"width":3000}' });
 
 				const res = await ran;
@@ -420,7 +420,7 @@ describe('src/core/link-session', () => {
 
 				const call = _.last(socket.heard());
 
-				await session.readMessage({ socket, text: JSON.stringify({ ...frame, id: call?.id, type: 'result' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ ...frame, id: call?.id, type: 'RESULT' }) });
 
 				const res = await ran;
 
@@ -443,7 +443,7 @@ describe('src/core/link-session', () => {
 					{ data: 'AAAA', mimeType: 'image/jpeg', type: 'image', y: 2 }
 				];
 
-				await session.readMessage({ socket, text: JSON.stringify({ content, id: call?.id, isError: false, type: 'result' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ content, id: call?.id, isError: false, type: 'RESULT' }) });
 
 				const res = await ran;
 
@@ -492,10 +492,10 @@ describe('src/core/link-session', () => {
 				// 600,000 ASCII characters: 600 KB as UTF-8, 1.2 MB as a two-byte string
 				const ascii = [{ description: 'x'.repeat(600_000), inputSchema: { type: 'object' }, name: 'read_size' }];
 
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: 42, type: 'commands' }) });
-				await session.readMessage({ socket, text: JSON.stringify({ commands: oversized, type: 'commands' }) });
-				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: 'é'.repeat(512 * 1024), type: 'commands' }) });
-				await session.readMessage({ socket, text: JSON.stringify({ commands: ascii, type: 'commands' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: 42, type: 'COMMANDS' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: oversized, type: 'COMMANDS' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: COMMANDS, guide: 'é'.repeat(512 * 1024), type: 'COMMANDS' }) });
+				await session.readMessage({ socket, text: JSON.stringify({ commands: ascii, type: 'COMMANDS' }) });
 
 				expect([_.get(saved(), 'commands'), _.get(saved(), 'guide')]).toEqual([JSON.stringify(COMMANDS), '']);
 			});

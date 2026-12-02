@@ -2,11 +2,12 @@
 
 Every change to `@embededitor/relay`, newest first.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-02
 
 ### Changed
 
 - The package's homepage and READMEs link to the docs' MCP pages, at `docs.embededitor.com/mcp/`, and name the feature MCP.
+- The relay reads the editor's messages as `COMMANDS` and `RESULT`, in capitals like its own: it pairs with the Embed Editor release that sends them.
 
 ## [0.2.0] - 2026-11-27
 
