@@ -1,4 +1,4 @@
-// The relay's numbers and words, the protocol's (docs/mcp/protocol.mdx), the same on every platform
+// The relay's numbers and words, the protocol's (editor-docs/mcp/protocol.mdx), the same on every platform
 
 // what list_commands answers before the editor's commands: how to work on the person's photo with them, and how to run them
 const AGENT_GUIDE = [
@@ -19,11 +19,12 @@ const ENDED_KEPT = 60 * 60_000;
 const LINK_LIFETIME = 2 * 60 * 60_000;
 // the most the editor's commands and its text for the agent take, in bytes as a Durable Object stores them (two a UTF-16
 // unit at most), under the 2 MB a value holds: the Full's 46 commands and its text are about 82,000 characters
-// (docs/mcp/protocol.mdx, list_commands, measured on 2026-11-26 at ai-mcp's 08ecdaaa: the list's 70,969 and the
+// (editor-docs/mcp/protocol.mdx, list_commands, measured on 2026-11-26 at ai-mcp's 08ecdaaa: the list's 70,969 and the
 // text's 10,684), so about 170 KB counted so
 const MAX_COMMANDS = 1024 * 1024;
 // what a call answers when its link isn't an editor's link at all
-const NOT_A_LINK_TEXT = "That isn't an Embed Editor link. Ask the person to copy the link the editor shows, and pass it whole.";
+const NOT_A_LINK_TEXT =
+	"That isn't an Embed Editor link. Ask the person to copy the link the editor shows, and pass it whole.";
 // the editor's heartbeat on its socket, answered by the platform without reaching the session (on Cloudflare,
 // setWebSocketAutoResponse, without waking it)
 const PING = 'ping';
@@ -46,4 +47,18 @@ const SOCKET_STALE = 25_000;
 // the link's token, in bytes before base64url: 256 bits nobody guesses
 const TOKEN_BYTES = 32;
 
-export { AGENT_GUIDE, CALL_TIMEOUT, ENDED_KEPT, LINK_LIFETIME, MAX_COMMANDS, NOT_A_LINK_TEXT, PING, PONG, RECONNECT_GRACE, SERVER_INSTRUCTIONS, SOCKET_PROTOCOL, SOCKET_STALE, TOKEN_BYTES };
+export {
+	AGENT_GUIDE,
+	CALL_TIMEOUT,
+	ENDED_KEPT,
+	LINK_LIFETIME,
+	MAX_COMMANDS,
+	NOT_A_LINK_TEXT,
+	PING,
+	PONG,
+	RECONNECT_GRACE,
+	SERVER_INSTRUCTIONS,
+	SOCKET_PROTOCOL,
+	SOCKET_STALE,
+	TOKEN_BYTES
+};

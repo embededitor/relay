@@ -20,7 +20,13 @@ const SUBDOMAINS = /^([a-z][a-z0-9+.-]*):\/\/\*\.(.+)$/i;
 // whether an allowedOrigins entry names a page's origin: `*` every one, else that origin exactly, or, for
 // `scheme://*.domain[:port]`, an origin of that scheme on a subdomain of that domain, at that port (never the domain
 // itself: a pattern names the pages under it)
-const covers = ({ entry, origin }: { entry: string; origin: string }): boolean => {
+const covers = ({
+	entry,
+	origin
+}: {
+	entry: string;
+	origin: string;
+}): boolean => {
 	if (entry === EVERY_PAGE) {
 		return true;
 	}
@@ -38,19 +44,31 @@ const covers = ({ entry, origin }: { entry: string; origin: string }): boolean =
 		return false;
 	}
 
-	const subdomain = origin.slice(_.size(prefix), _.size(origin) - _.size(suffix));
+	const subdomain = origin.slice(
+		_.size(prefix),
+		_.size(origin) - _.size(suffix)
+	);
 
 	return LABELS.test(subdomain);
 };
 
 // the bearer is the secret: both hashed with SHA-256 and the digests compared byte by byte with no early exit, so the
 // answer's time says nothing of how much of them matched. No secret never matches
-const matches = async ({ bearer, secret }: { bearer: string; secret: string | null }): Promise<boolean> => {
+const matches = async ({
+	bearer,
+	secret
+}: {
+	bearer: string;
+	secret: string | null;
+}): Promise<boolean> => {
 	if (!secret || !bearer) {
 		return false;
 	}
 
-	const [given, expected] = await Promise.all([linkToken.digest(bearer), linkToken.digest(secret)]);
+	const [given, expected] = await Promise.all([
+		linkToken.digest(bearer),
+		linkToken.digest(secret)
+	]);
 	let diff = 0;
 
 	for (let i = 0; i < given.length; i += 1) {
@@ -62,7 +80,13 @@ const matches = async ({ bearer, secret }: { bearer: string; secret: string | nu
 
 // whether one of `entries` names a page's origin, each read as an allowedOrigins entry (covers): an exact origin, a
 // subdomain pattern or `*`. A request with no Origin is no page's, named by none, `*` included
-const originAllowed = ({ entries, origin }: { entries: string[]; origin: string | null }): boolean => {
+const originAllowed = ({
+	entries,
+	origin
+}: {
+	entries: string[];
+	origin: string | null;
+}): boolean => {
 	return (
 		!!origin &&
 		_.some(entries, entry => {

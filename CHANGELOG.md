@@ -2,6 +2,12 @@
 
 Every change to `@embededitor/relay`, newest first.
 
+## [Unreleased]
+
+### Changed
+
+- The package asks for lodash 4.18.1 or later (`^4.18.1`, where it asked `^4.17.21`) and ws 8.22.0 or later (`^8.22.0`, where it asked `^8.21.0`).
+
 ## [0.3.0] - 2026-12-02
 
 ### Changed

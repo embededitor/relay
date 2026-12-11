@@ -5,7 +5,13 @@ import { PING, PONG, SOCKET_PROTOCOL } from '../core/constants.js';
 import linkSession from '../core/link-session.js';
 import relayRoutes from '../core/routes.js';
 import type { CallResult } from '../core/wire.js';
-import type { LinkSession, RelaySettings, SessionHost, SessionRecord, Sessions } from '../core/types.js';
+import type {
+	LinkSession,
+	RelaySettings,
+	SessionHost,
+	SessionRecord,
+	Sessions
+} from '../core/types.js';
 
 // The relay on Cloudflare Workers: the core's routes and sessions (../core), each link a Durable Object, EditorSession,
 // named by its token's hash (idFromName), wherever a request lands. What is Cloudflare's alone is here: the Worker's
@@ -20,7 +26,10 @@ const createRelay = (settings: RelaySettings) => {
 	const routes = relayRoutes.create(settings);
 
 	// a request to the Worker, each link reached through the Worker's binding EDITOR_SESSION, its Durable Object's namespace
-	const fetch = (req: Request, env: { EDITOR_SESSION: DurableObjectNamespace<EditorSession> }): Promise<Response> => {
+	const fetch = (
+		req: Request,
+		env: { EDITOR_SESSION: DurableObjectNamespace<EditorSession> }
+	): Promise<Response> => {
 		const sessions = durableSessions(env.EDITOR_SESSION);
 
 		return routes.fetch(req, sessions);
@@ -61,7 +70,9 @@ const durableHost = (ctx: DurableObjectState): SessionHost<WebSocket> => {
 };
 
 // the sessions the routes reach, each the Durable Object its hash names
-const durableSessions = (namespace: DurableObjectNamespace<EditorSession>): Sessions => {
+const durableSessions = (
+	namespace: DurableObjectNamespace<EditorSession>
+): Sessions => {
 	const stub = (hash: string) => {
 		const id = namespace.idFromName(hash);
 
@@ -115,11 +126,16 @@ class EditorSession extends DurableObject<unknown> {
 		const host = durableHost(ctx);
 
 		// the editor's heartbeat, answered without waking the session
-		ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
+		ctx.setWebSocketAutoResponse(
+			new WebSocketRequestResponsePair(PING, PONG)
+		);
 		void ctx.blockConcurrencyWhile(async () => {
 			const stored = await ctx.storage.get<SessionRecord>(RECORD_KEY);
 
-			this.#session = linkSession.create({ host, stored: stored ?? null });
+			this.#session = linkSession.create({
+				host,
+				stored: stored ?? null
+			});
 		});
 	}
 
@@ -149,7 +165,11 @@ class EditorSession extends DurableObject<unknown> {
 			}
 		});
 
-		return new Response(null, { headers: { 'Sec-WebSocket-Protocol': SOCKET_PROTOCOL }, status: 101, webSocket: client });
+		return new Response(null, {
+			headers: { 'Sec-WebSocket-Protocol': SOCKET_PROTOCOL },
+			status: 101,
+			webSocket: client
+		});
 	}
 
 	list(): Promise<CallResult> {
@@ -160,7 +180,13 @@ class EditorSession extends DurableObject<unknown> {
 		return this.#session.open();
 	}
 
-	run({ input, name }: { input: unknown; name: string }): Promise<CallResult> {
+	run({
+		input,
+		name
+	}: {
+		input: unknown;
+		name: string;
+	}): Promise<CallResult> {
 		return this.#session.run({ input, name });
 	}
 

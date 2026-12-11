@@ -9,8 +9,13 @@ type CallResult = { content: ToolContent[]; isError: boolean };
 type EndReason = 'DISCONNECTED' | 'EXPIRED' | 'TAB_CLOSED';
 // the relay's messages: an agent connected (the first list_commands or run_command with the link, of any agent), a command
 // to run (a run_command), the session's end
-type SessionMessage = { type: 'AGENT_CONNECTED' } | { id: string; input: unknown; name: string; type: 'CALL' } | { reason: EndReason; type: 'ENDED' };
+type SessionMessage =
+	| { type: 'AGENT_CONNECTED' }
+	| { id: string; input: unknown; name: string; type: 'CALL' }
+	| { reason: EndReason; type: 'ENDED' };
 // one piece of a call's result, as MCP writes a tool's
-type ToolContent = { data: string; mimeType: string; type: 'image' } | { text: string; type: 'text' };
+type ToolContent =
+	| { data: string; mimeType: string; type: 'image' }
+	| { text: string; type: 'text' };
 
 export type { CallResult, EndReason, SessionMessage, ToolContent };

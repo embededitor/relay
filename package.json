@@ -40,7 +40,7 @@
 	},
 	"scripts": {
 		"build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p src/cloudflare/tsconfig.build.json",
-		"lint": "eslint . --fix",
+		"lint": "prettier --write . --ignore-path ../.gitignore --ignore-path ../.prettierignore && eslint . --fix",
 		"prepack": "yarn build",
 		"release": "vitest --run && npm publish --@embededitor:registry=https://registry.npmjs.org/",
 		"test": "vitest --run",
@@ -51,14 +51,18 @@
 		"@modelcontextprotocol/sdk": "1.32.2",
 		"@types/ws": "^8.18.2",
 		"hono": "^4.13.17",
-		"lodash": "^4.17.21",
-		"ws": "^8.21.0"
+		"lodash": "^4.18.1",
+		"ws": "^8.22.0"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261112.1",
 		"@types/lodash": "^4.17.25",
-		"@types/node": "^24.0.10",
+		"@types/node": "^26.6.3",
+		"eslint": "^10.11.0",
+		"prettier": "^3.9.10",
+		"prettier-plugin-tailwindcss": "^0.8.1",
 		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.1",
 		"vitest": "^5.1.1"
 	}
 }

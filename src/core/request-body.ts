@@ -5,7 +5,13 @@ import json from './json.js';
 
 // the request's body as JSON, read up to `max` bytes; null past them, for none, for one whose stream fails (an upload
 // cut midway), and for one that isn't JSON
-const readJson = async ({ max, req }: { max: number; req: Request }): Promise<unknown> => {
+const readJson = async ({
+	max,
+	req
+}: {
+	max: number;
+	req: Request;
+}): Promise<unknown> => {
 	const text = await readText({ max, req });
 
 	return text === null ? null : json.parse(text);
@@ -13,7 +19,13 @@ const readJson = async ({ max, req }: { max: number; req: Request }): Promise<un
 
 // the request's body as text, read up to `max` bytes: null past them, by its content-length before a byte is read or by
 // the bytes read, the rest never read; null too for a stream that fails as it is read
-const readText = async ({ max, req }: { max: number; req: Request }): Promise<string | null> => {
+const readText = async ({
+	max,
+	req
+}: {
+	max: number;
+	req: Request;
+}): Promise<string | null> => {
 	const contentLength = req.headers.get('content-length');
 	const length = Number(contentLength ?? 0);
 

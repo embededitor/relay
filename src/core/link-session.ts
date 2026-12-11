@@ -1,10 +1,23 @@
 import _ from 'lodash';
 
-import { AGENT_GUIDE, CALL_TIMEOUT, ENDED_KEPT, LINK_LIFETIME, MAX_COMMANDS, RECONNECT_GRACE, SOCKET_STALE } from './constants.js';
 import callResult from './call-result.js';
 import json from './json.js';
-import type { CallResult, EndReason, SessionMessage, ToolContent } from './wire.js';
 import type { EditorSocket, SessionHost, SessionRecord } from './types.js';
+import {
+	AGENT_GUIDE,
+	CALL_TIMEOUT,
+	ENDED_KEPT,
+	LINK_LIFETIME,
+	MAX_COMMANDS,
+	RECONNECT_GRACE,
+	SOCKET_STALE
+} from './constants.js';
+import type {
+	CallResult,
+	EndReason,
+	SessionMessage,
+	ToolContent
+} from './wire.js';
 
 // One agent link's session, the same on every platform: the editor's socket (one at a time), the commands it offers,
 // whether an agent called with it, the calls on their way, and its end: the person's Disconnect, the link's lifetime, or
@@ -14,32 +27,54 @@ import type { EditorSocket, SessionHost, SessionRecord } from './types.js';
 // (Cloudflare's hibernation) creates it again from the record it saved
 
 // what a call answers where the editor's tab is away, or silent past SOCKET_STALE
-const AWAY_TEXT = "The editor's tab is not connected right now (it may be in the background, asleep, or offline). Ask the person to bring the tab back, then try again.";
+const AWAY_TEXT =
+	"The editor's tab is not connected right now (it may be in the background, asleep, or offline). Ask the person to bring the tab back, then try again.";
 const CLOSE_ENDED = 4000;
 const CLOSE_REPLACED = 4001;
 const CLOSE_SILENT = 4002;
 // what an agent's call answers when its link ended: a plain sentence it can tell the person
 const ENDED_TEXT: Record<EndReason, string> = {
-	DISCONNECTED: 'The person disconnected you from their editor. Ask them for a new link if they want you to keep editing.',
-	EXPIRED: 'This editor link expired. Ask the person for a new link from their editor.',
-	TAB_CLOSED: "The editor's tab was closed, so this link ended. Ask the person for a new link from their editor."
+	DISCONNECTED:
+		'The person disconnected you from their editor. Ask them for a new link if they want you to keep editing.',
+	EXPIRED:
+		'This editor link expired. Ask the person for a new link from their editor.',
+	TAB_CLOSED:
+		"The editor's tab was closed, so this link ended. Ask the person for a new link from their editor."
 };
 // what a call with a link no session was opened for answers (or one deleted ENDED_KEPT after its end)
-const INVALID_TEXT = "This editor link isn't valid. Ask the person to copy it again from their editor.";
+const INVALID_TEXT =
+	"This editor link isn't valid. Ask the person to copy it again from their editor.";
 
 // the session on `host`, from its record as stored (null for none: a link never made, or about to be by open)
-const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHost<Socket>; stored: SessionRecord | null }) => {
+const create = <Socket extends EditorSocket>({
+	host,
+	stored
+}: {
+	host: SessionHost<Socket>;
+	stored: SessionRecord | null;
+}) => {
 	// the calls sent to the editor and not answered yet, by their id: in memory, as the request awaiting each keeps the
 	// session alive (on Cloudflare, the RPC keeps the object awake). A Map: the id a result names is looked up as itself,
 	// never as a property every object has (constructor, __proto__)
-	const calls = new Map<string, { name: string; resolve: (res: CallResult) => void; startedAt: number; timer: ReturnType<typeof setTimeout> }>();
+	const calls = new Map<
+		string,
+		{
+			name: string;
+			resolve: (res: CallResult) => void;
+			startedAt: number;
+			timer: ReturnType<typeof setTimeout>;
+		}
+	>();
 	let record = stored;
 
 	// the editor's socket as it opens: on a link that ended, or none, closed at once with 4000 and why, which the editor
 	// shows (a browser reads no status of a refused upgrade); else it replaces the open one (4001, whose calls keep
 	// waiting), and an agent already connected is told to it at once. Taken before the first wait, so the frames the
 	// socket brings right after it opened find it the session's
-	const acceptSocket = async (opening: { close: (code: number, reason: string) => void; keep: (tag: string) => Socket }) => {
+	const acceptSocket = async (opening: {
+		close: (code: number, reason: string) => void;
+		keep: (tag: string) => Socket;
+	}) => {
 		if (!record || record.endedReason) {
 			opening.close(CLOSE_ENDED, record?.endedReason ?? 'EXPIRED');
 
@@ -55,7 +90,12 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 
 		const socket = opening.keep(tag);
 
-		record = { ...record, disconnectedAt: null, socket: tag, socketAt: Date.now() };
+		record = {
+			...record,
+			disconnectedAt: null,
+			socket: tag,
+			socketAt: Date.now()
+		};
 		await host.save(record);
 		log('[session] editor socket opened');
 
@@ -87,7 +127,10 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 			return;
 		}
 
-		if (record.disconnectedAt !== null && now >= record.disconnectedAt + RECONNECT_GRACE) {
+		if (
+			record.disconnectedAt !== null &&
+			now >= record.disconnectedAt + RECONNECT_GRACE
+		) {
 			await end('TAB_CLOSED');
 
 			return;
@@ -104,7 +147,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 	};
 
 	// an editor's socket closed: the session's open one is lost (lose); one a newer replaced ends nothing
-	const dropSocket = async ({ code, socket }: { code: number; socket: Socket }) => {
+	const dropSocket = async ({
+		code,
+		socket
+	}: {
+		code: number;
+		socket: Socket;
+	}) => {
 		const tag = host.tag(socket);
 
 		if (!record || !tag || record.socket !== tag) {
@@ -125,7 +174,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 
 		const endedAt = Date.now();
 
-		record = { ...record, endedAt, endedReason: reason, socket: null, socketAt: null };
+		record = {
+			...record,
+			endedAt,
+			endedReason: reason,
+			socket: null,
+			socketAt: null
+		};
 		await host.save(record);
 		await host.schedule(endedAt + ENDED_KEPT);
 		send({ reason, type: 'ENDED' });
@@ -141,7 +196,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 	// a call sent to the editor's socket, answered with the editor's result; a plain sentence where the tab is away or
 	// silent, or the editor didn't answer in CALL_TIMEOUT. The name goes to the editor unchecked: it runs only a command it
 	// offered
-	const forward = async ({ input, name }: { input: unknown; name: string }): Promise<CallResult> => {
+	const forward = async ({
+		input,
+		name
+	}: {
+		input: unknown;
+		name: string;
+	}): Promise<CallResult> => {
 		const socket = openSocket();
 
 		if (!record || !socket) {
@@ -163,7 +224,9 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 
 		return new Promise<CallResult>(resolve => {
 			const timer = setTimeout(() => {
-				const res = callResult.failed(`The editor didn't answer ${name} within ${CALL_TIMEOUT / 1000} s. Take a screenshot to see whether it ran.`);
+				const res = callResult.failed(
+					`The editor didn't answer ${name} within ${CALL_TIMEOUT / 1000} s. Take a screenshot to see whether it ran.`
+				);
 
 				settle(id);
 				resolve(res);
@@ -187,7 +250,11 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		await markConnected();
 
 		// a record saved before the relay kept the editor's text has none
-		const text = _.compact([AGENT_GUIDE, session.guide, session.commands]).join('\n\n');
+		const text = _.compact([
+			AGENT_GUIDE,
+			session.guide,
+			session.commands
+		]).join('\n\n');
 
 		return { content: [{ text, type: 'text' }], isError: false };
 	};
@@ -203,7 +270,12 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 			return;
 		}
 
-		record = { ...record, disconnectedAt: Date.now(), socket: null, socketAt: null };
+		record = {
+			...record,
+			disconnectedAt: Date.now(),
+			socket: null,
+			socketAt: null
+		};
 		await host.save(record);
 		await schedule();
 	};
@@ -226,7 +298,17 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		const now = Date.now();
 		const expiresAt = now + LINK_LIFETIME;
 
-		record = { commands: '[]', connected: false, disconnectedAt: now, endedAt: null, endedReason: null, expiresAt, guide: '', socket: null, socketAt: null };
+		record = {
+			commands: '[]',
+			connected: false,
+			disconnectedAt: now,
+			endedAt: null,
+			endedReason: null,
+			expiresAt,
+			guide: '',
+			socket: null,
+			socketAt: null
+		};
 		await host.save(record);
 		await schedule();
 
@@ -255,7 +337,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 	// them; '' where an older editor sends none), as it opens and again when they change, kept up to MAX_COMMANDS. Anything
 	// else, a frame that isn't JSON included, is dropped. The person's Disconnect is a request of its own (POST
 	// /sessions/end), so it ends a session whose socket is down too
-	const readMessage = async ({ socket, text }: { socket: Socket; text: string }) => {
+	const readMessage = async ({
+		socket,
+		text
+	}: {
+		socket: Socket;
+		text: string;
+	}) => {
 		const message: unknown = json.parse(text);
 		const type: unknown = _.get(message, 'type');
 
@@ -281,7 +369,9 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 			const named = JSON.stringify(pending.name);
 
 			if (!res) {
-				const unreadable = callResult.failed(`The editor's answer to ${pending.name} couldn't be read. Take a screenshot to see whether it ran.`);
+				const unreadable = callResult.failed(
+					`The editor's answer to ${pending.name} couldn't be read. Take a screenshot to see whether it ran.`
+				);
 
 				log(`[call] ${named}: ${ms} ms, unreadable`);
 				pending.resolve(unreadable);
@@ -290,11 +380,15 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 			}
 
 			const chars = _.sumBy(res.content, piece => {
-				return _.size(_.get(piece, 'data')) + _.size(_.get(piece, 'text'));
+				return (
+					_.size(_.get(piece, 'data')) + _.size(_.get(piece, 'text'))
+				);
 			});
 			const kb = _.round(chars / 1024, 1);
 
-			log(`[call] ${named}: ${ms} ms, ${kb} KB${res.isError ? ', failed' : ''}`);
+			log(
+				`[call] ${named}: ${ms} ms, ${kb} KB${res.isError ? ', failed' : ''}`
+			);
 			pending.resolve(res);
 
 			return;
@@ -304,7 +398,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		const listed: unknown = _.get(message, 'commands');
 		const told: unknown = _.get(message, 'guide');
 
-		if (!record || !tag || record.socket !== tag || type !== 'COMMANDS' || !_.isArray(listed)) {
+		if (
+			!record ||
+			!tag ||
+			record.socket !== tag ||
+			type !== 'COMMANDS' ||
+			!_.isArray(listed)
+		) {
 			return;
 		}
 
@@ -317,7 +417,9 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		if (size > MAX_COMMANDS) {
 			const kb = _.round(size / 1024);
 
-			log(`[session] commands dropped: ${kb} KB, past ${MAX_COMMANDS / 1024} KB`);
+			log(
+				`[session] commands dropped: ${kb} KB, past ${MAX_COMMANDS / 1024} KB`
+			);
 
 			return;
 		}
@@ -327,13 +429,18 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 	};
 
 	// the live session a call's link names, or why there is none: never made (or deleted ENDED_KEPT after its end), or ended
-	const readSession = (): { error: CallResult; session: null } | { error: null; session: SessionRecord } => {
+	const readSession = ():
+		| { error: CallResult; session: null }
+		| { error: null; session: SessionRecord } => {
 		if (!record) {
 			return { error: callResult.failed(INVALID_TEXT), session: null };
 		}
 
 		if (record.endedReason) {
-			return { error: callResult.failed(ENDED_TEXT[record.endedReason]), session: null };
+			return {
+				error: callResult.failed(ENDED_TEXT[record.endedReason]),
+				session: null
+			};
 		}
 
 		return { error: null, session: record };
@@ -341,7 +448,13 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 
 	// one of the editor's commands, run for an agent with the link (run_command), which is connected from now on, and
 	// answered with its result; a plain sentence where it can't run (the link ended, the tab is away)
-	const run = async ({ input, name }: { input: unknown; name: string }): Promise<CallResult> => {
+	const run = async ({
+		input,
+		name
+	}: {
+		input: unknown;
+		name: string;
+	}): Promise<CallResult> => {
 		const { error } = readSession();
 
 		if (error) {
@@ -359,7 +472,10 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 			return;
 		}
 
-		const grace = record.disconnectedAt === null ? Infinity : record.disconnectedAt + RECONNECT_GRACE;
+		const grace =
+			record.disconnectedAt === null
+				? Infinity
+				: record.disconnectedAt + RECONNECT_GRACE;
 
 		await host.schedule(Math.min(record.expiresAt, grace));
 	};
@@ -402,7 +518,16 @@ const create = <Socket extends EditorSocket>({ host, stored }: { host: SessionHo
 		socket.send(text);
 	};
 
-	return { acceptSocket, alarm, disconnect, dropSocket, list, open, readMessage, run };
+	return {
+		acceptSocket,
+		alarm,
+		disconnect,
+		dropSocket,
+		list,
+		open,
+		readMessage,
+		run
+	};
 };
 
 // a line of the relay's log, with its time (the gaps between an agent's calls are its own thinking): never a token, never
@@ -445,7 +570,9 @@ const readResult = (message: unknown): CallResult | null => {
 	const read = _.map(content, readPiece);
 	const pieces = _.compact(read);
 
-	return _.size(pieces) === _.size(content) ? { content: pieces, isError } : null;
+	return _.size(pieces) === _.size(content)
+		? { content: pieces, isError }
+		: null;
 };
 
 export default { create };

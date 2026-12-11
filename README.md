@@ -135,7 +135,7 @@ The relay answers at the root of its address, so give it a host of its own. Ever
 | A message from the editor (a whole-photo screenshot is about 113 KB) | 8 MiB on Node, 32 MiB on Cloudflare |
 | The editor's commands and its text for the agent, counted as a Durable Object stores them, two bytes a character (the Full's are about 82,000 characters, so about 170 KB): a larger list is dropped, and the agent keeps the last one | 1 MiB |
 
-<!-- the Full's commands and text, 81,653 characters (the list's 70,969 and the text's 10,684), 163,306 bytes so counted, on 2026-11-26 at ai-mcp's 08ecdaaa, rounded up to two significant digits: docs/mcp/protocol.mdx's list_commands -->
+<!-- the Full's commands and text, 81,653 characters (the list's 70,969 and the text's 10,684), 163,306 bytes so counted, on 2026-11-26 at ai-mcp's 08ecdaaa, rounded up to two significant digits: editor-docs/mcp/protocol.mdx's list_commands -->
 
 The relay keeps only each link token's SHA-256. Its log names each command (as JSON, so a name is one token on its line), its time and its size, never the token or what a call carried.
 

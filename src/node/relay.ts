@@ -24,7 +24,15 @@ const MAX_MESSAGE = 8 * 1024 * 1024;
 const OPEN = 1;
 
 // a socket's close: its link loses it when it was the open one, and forgets it
-const closeSocket = async ({ code, link, socket }: { code: number; link: MemoryLink; socket: WSContext }) => {
+const closeSocket = async ({
+	code,
+	link,
+	socket
+}: {
+	code: number;
+	link: MemoryLink;
+	socket: WSContext;
+}) => {
 	await link.session.dropSocket({ code, socket });
 	link.forget(socket);
 };
@@ -74,7 +82,10 @@ const detach = (task: Promise<unknown>) => {
 // one link's session in memory, with what it needs of Node (link-session's host): the sockets it kept, each with its tag
 // and its last ping, and its one deadline as a timer; `remove`, the link let go of once its record is
 const memoryLink = (remove: () => void) => {
-	const sockets = new Map<WSContext, { pingedAt: number | null; tag: string }>();
+	const sockets = new Map<
+		WSContext,
+		{ pingedAt: number | null; tag: string }
+	>();
 	let timer: ReturnType<typeof setTimeout> | null = null;
 
 	const host: SessionHost<WSContext> = {

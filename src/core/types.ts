@@ -2,9 +2,14 @@ import type { CallResult, EndReason } from './wire.js';
 import type linkSession from './link-session.js';
 
 // the editor's socket, as each platform gives it: what the session sends on it and closes it with
-type EditorSocket = { close: (code: number, reason: string) => void; send: (text: string) => void };
+type EditorSocket = {
+	close: (code: number, reason: string) => void;
+	send: (text: string) => void;
+};
 // one link's session (link-session), on a platform's socket
-type LinkSession<Socket extends EditorSocket> = ReturnType<typeof linkSession.create<Socket>>;
+type LinkSession<Socket extends EditorSocket> = ReturnType<
+	typeof linkSession.create<Socket>
+>;
 // the relay's settings, as you pass them to createRelay, on every platform
 type RelaySettings = {
 	// what your backend sends as `Authorization: Bearer <secret>` to make a link (openssl rand -hex 32, kept in your own
@@ -57,9 +62,20 @@ type Sessions = {
 	end: (input: { closed: boolean; hash: string }) => Promise<void>;
 	list: (hash: string) => Promise<CallResult>;
 	open: (hash: string) => Promise<{ expiresAt: number }>;
-	run: (input: { hash: string; input: unknown; name: string }) => Promise<CallResult>;
+	run: (input: {
+		hash: string;
+		input: unknown;
+		name: string;
+	}) => Promise<CallResult>;
 	// the editor's socket, the request's upgrade answered as the platform does it
 	socket: (input: { hash: string; req: Request }) => Promise<Response>;
 };
 
-export type { EditorSocket, LinkSession, RelaySettings, SessionHost, SessionRecord, Sessions };
+export type {
+	EditorSocket,
+	LinkSession,
+	RelaySettings,
+	SessionHost,
+	SessionRecord,
+	Sessions
+};

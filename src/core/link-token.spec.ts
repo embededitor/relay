@@ -45,7 +45,16 @@ describe('src/core/link-token', () => {
 				42
 			];
 
-			expect(_.map(links, linkToken.read)).toEqual([token, token, token, token, null, null, null, null]);
+			expect(_.map(links, linkToken.read)).toEqual([
+				token,
+				token,
+				token,
+				token,
+				null,
+				null,
+				null,
+				null
+			]);
 		});
 	});
 
@@ -53,9 +62,25 @@ describe('src/core/link-token', () => {
 		// 40 to 128 characters: ours are 43, and a text far longer is no relay's token
 		it('should take a token as it stands, with nothing before or around it, 40 to 128 characters long', () => {
 			const token = linkToken.create();
-			const texts = [token, `x#${token}`, ` ${token}`, 'k'.repeat(39), 'k'.repeat(40), 'k'.repeat(128), 'k'.repeat(129)];
+			const texts = [
+				token,
+				`x#${token}`,
+				` ${token}`,
+				'k'.repeat(39),
+				'k'.repeat(40),
+				'k'.repeat(128),
+				'k'.repeat(129)
+			];
 
-			expect(_.map(texts, linkToken.valid)).toEqual([true, false, false, false, true, true, false]);
+			expect(_.map(texts, linkToken.valid)).toEqual([
+				true,
+				false,
+				false,
+				false,
+				true,
+				true,
+				false
+			]);
 		});
 	});
 });
