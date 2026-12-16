@@ -3,13 +3,14 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev"
+		"deploy": "cf deploy",
+		"dev": "cf dev"
 	},
 	"dependencies": {
 		"@embededitor/relay": "^0.3.0"
 	},
 	"devDependencies": {
-		"wrangler": "^4.159.0"
+		"cf": "^1.1.0",
+		"wrangler": "^4.173.1"
 	}
 }

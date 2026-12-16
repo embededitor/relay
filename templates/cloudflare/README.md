@@ -32,8 +32,9 @@ It needs `@embededitor/relay` on npm. Or set it up by hand:
 
 | File | What it does |
 |---|---|
-| `src/index.ts` | The relay, `createRelay` with its settings in code: the Worker's `fetch`, and the Durable Object class `EditorSession` it exports. |
-| `wrangler.jsonc` | The Worker: the Durable Object under the binding `EDITOR_SESSION`, the one the relay reads, and its first migration. |
-| `package.json` | `@embededitor/relay`, and Wrangler to run and deploy it. |
+| `src/index.ts` | The relay, `createRelay` with its settings in code: the Worker's `fetch`, and the Durable Object class `EditorSession` it exports, which the relay reaches through the Worker's own exports (`ctx.exports`). |
+| `cloudflare.config.ts` | The Worker, for the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`): its name, and `EditorSession` as a Durable Object with SQLite storage. |
+| `tsconfig.json` | TypeScript's view of the Worker, with the types `cf` writes to `.cloudflare/types` when it runs. |
+| `package.json` | `@embededitor/relay`, and `cf` (with Wrangler, which bundles the Worker for it) to run and deploy it. |
 
-Keep the class name and the migration as they are: a deployed Worker's Durable Objects are found by them.
+Keep the class name as it is: a deployed Worker's Durable Objects are found by it.

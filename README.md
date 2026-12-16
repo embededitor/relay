@@ -57,30 +57,41 @@ const relay = createRelay({
 });
 
 export { EditorSession };
-export default { fetch: relay.fetch };
+export default {
+	fetch: (req: Request, _env: Env, ctx: ExecutionContext) => {
+		return relay.fetch(req, { EDITOR_SESSION: ctx.exports.EditorSession });
+	}
+};
 ```
 
-The Worker exports the Durable Object class, `EditorSession`, one per link, and the relay reads it under the binding `EDITOR_SESSION`. In `wrangler.jsonc`:
+The Worker exports the Durable Object class, `EditorSession`, one per link, and hands it to the relay as `EDITOR_SESSION`, from its own exports (`ctx.exports`). In `cloudflare.config.ts`, for the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`):
 
-```jsonc
-{
-	"durable_objects": { "bindings": [{ "class_name": "EditorSession", "name": "EDITOR_SESSION" }] },
-	"main": "src/index.ts",
-	"migrations": [{ "new_sqlite_classes": ["EditorSession"], "tag": "v1" }]
-}
+```ts
+import { defineConfig, exports } from 'cf/config';
+
+import * as entrypoint from './src/index' with { type: 'cf-worker' };
+
+export default defineConfig({
+	worker: {
+		compatibilityDate: '2026-10-12',
+		entrypoint,
+		exports: { EditorSession: exports.durableObject({ storage: 'sqlite' }) },
+		name: 'shop-agent-relay'
+	}
+});
 ```
 
-Then `npx wrangler deploy`, and give the Worker a Custom Domain of its own (`agent.shop.example.com`): the links name the address each request came in on, so `publicOrigin` can stay `null`.
+Then `npx cf deploy`, and give the Worker a Custom Domain of its own (`agent.shop.example.com`): the links name the address each request came in on, so `publicOrigin` can stay `null`.
 
 ## Templates
 
-Two ready projects ship in the package's `templates` folder, each a folder to copy whole and deploy (`node_modules/@embededitor/relay/templates/…` once installed): `templates/cloudflare`, a Worker with its `wrangler.jsonc` and Durable Object, and `templates/node`, a server (Render's blueprint is `render.yaml` at the repository's root; Railway runs it as a plain Node app). Each has a README that says what to set.
+Two ready projects ship in the package's `templates` folder, each a folder to copy whole and deploy (`node_modules/@embededitor/relay/templates/…` once installed): `templates/cloudflare`, a Worker with its `cloudflare.config.ts` and Durable Object, and `templates/node`, a server (Render's blueprint is `render.yaml` at the repository's root; Railway runs it as a plain Node app). Each has a README that says what to set.
 
 ## Deploy
 
 The buttons start from the templates in the public repository, [`embededitor/relay`](https://github.com/embededitor/relay), a copy of this folder. They need `@embededitor/relay` published on npm, as the templates install it from there.
 
-- **Cloudflare:** [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/embededitor/relay/tree/main/templates/cloudflare) It provisions the Worker and its Durable Object from `wrangler.jsonc`.
+- **Cloudflare:** [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/embededitor/relay/tree/main/templates/cloudflare) It deploys the Worker and its Durable Object from `cloudflare.config.ts`, with `cf`.
 - **Render:** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/embededitor/relay) It reads `render.yaml` at the repository's root, which points at `templates/node`.
 - **Railway:** a new project from the GitHub repository, with the root directory `templates/node`. There is no button: it needs a template published on Railway's dashboard.
 

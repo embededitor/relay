@@ -11,4 +11,9 @@ const relay = createRelay({
 });
 
 export { EditorSession };
-export default { fetch: relay.fetch };
+export default {
+	// each link is an EditorSession, reached through the Worker's own exports
+	fetch: (req: Request, _env: Env, ctx: ExecutionContext) => {
+		return relay.fetch(req, { EDITOR_SESSION: ctx.exports.EditorSession });
+	}
+};

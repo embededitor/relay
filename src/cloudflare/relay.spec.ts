@@ -6,7 +6,7 @@ import cloudflare, { EditorSession } from './relay.js';
 
 // The Worker and its Durable Object on a stand-in of the runtime: the object's storage and alarm kept in memory, its
 // objects made by name as the namespace makes them. The editor's socket (a 101 with a WebSocketPair) is the runtime's
-// alone, tried against `wrangler dev`
+// alone, tried against `cf dev`
 
 const SETTINGS = {
 	agentSessionSecret: null,
