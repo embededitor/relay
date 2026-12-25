@@ -42,7 +42,7 @@ relay.listen(8788);
 Then:
 
 1. Put the relay at a public HTTPS address of its own, like `https://agent.shop.example.com`, behind your reverse proxy or hosting platform. It needs WebSockets.
-2. Give your editor that address, with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`.
+2. Give your editor that address, with MCP on: `<EmbedEditor mcpRelay='https://agent.shop.example.com' enableMcp />`.
 3. Connect your agent to `https://agent.shop.example.com/mcp`. In Claude Code: `claude mcp add --transport http photo-editor https://agent.shop.example.com/mcp`. The editor's **How to Connect** shows your users the same steps.
 
 ## On Cloudflare Workers
@@ -107,7 +107,7 @@ The buttons start from the templates in the public repository, [`embededitor/rel
 
 With no page in `allowedOrigins` and no `agentSessionSecret`, the relay makes no link. With `'*'`, any site's editor makes one through your relay, and each link holds a Durable Object on Cloudflare, or memory on Node, until it ends. The relay counts no requests: if you open it to every page, put a check of your own in front of `POST /sessions` (`relay.access` and `readJson` are for that), or a rate limit at your proxy or host.
 
-For links made by your backend, for signed-in users only, with the editor's `onAgentLink`, see [Only Signed-In Users](https://docs.embededitor.com/mcp/relay#only-signed-in-users).
+For links made by your backend, for signed-in users only, with the editor's `onMcpLink`, see [Only Signed-In Users](https://docs.embededitor.com/mcp/relay#only-signed-in-users).
 
 ## In Your Own Server
 

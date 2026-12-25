@@ -26,7 +26,7 @@ It needs `@embededitor/relay` on npm. Or set it up by hand:
    npm run deploy
    ```
 
-4. Give your editor the relay's address with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
+4. Give your editor the relay's address with MCP on: `<EmbedEditor mcpRelay='https://agent.shop.example.com' enableMcp />`, and connect your agent to `https://agent.shop.example.com/mcp`.
 
 ## What's in it
 

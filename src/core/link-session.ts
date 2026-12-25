@@ -281,7 +281,7 @@ const create = <Socket extends EditorSocket>({
 	};
 
 	// an agent called with the link: on its first call the session is connected and the editor hears of it (the panel shows
-	// Agent Connected)
+	// Agent connected)
 	const markConnected = async () => {
 		if (!record || record.connected) {
 			return;

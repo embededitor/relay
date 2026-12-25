@@ -26,7 +26,7 @@ It needs `@embededitor/relay` on npm. The button reads `render.yaml` at the root
    - **Anywhere else:** `npm install` and `npm start`, behind your reverse proxy, which must pass WebSockets on.
 
    Both hosts give the app its port in `PORT`, which `index.js` listens on. Run one instance: every link lives in the process's memory.
-4. Give your editor the relay's address with MCP on: `<EmbedEditor agentRelay='https://agent.shop.example.com' enableAgent />`, and connect your agent to `https://agent.shop.example.com/mcp`.
+4. Give your editor the relay's address with MCP on: `<EmbedEditor mcpRelay='https://agent.shop.example.com' enableMcp />`, and connect your agent to `https://agent.shop.example.com/mcp`.
 
 ## What's in it
 

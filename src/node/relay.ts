@@ -1,8 +1,7 @@
 import _ from 'lodash';
-import { Hono } from 'hono';
+import { Context, Hono } from 'hono';
 import { serve, upgradeWebSocket } from '@hono/node-server';
 import { WebSocketServer } from 'ws';
-import type { Context } from 'hono';
 import type { WSContext } from 'hono/ws';
 
 import { PING, PONG, SOCKET_PROTOCOL } from '../core/constants.js';
