@@ -8,6 +8,7 @@ Every change to `@embededitor/relay`, newest first.
 
 - The package asks for lodash 4.18.1 or later (`^4.18.1`, where it asked `^4.17.21`) and ws 8.22.0 or later (`^8.22.0`, where it asked `^8.21.0`).
 - The Cloudflare template runs and deploys with the Cloudflare CLI, `cf`: `cloudflare.config.ts` takes the place of `wrangler.jsonc`, and the Worker hands the relay its `EditorSession` from its own exports (`ctx.exports`), so it needs no binding and keeps working under whatever name it's deployed. `npm run dev` and `npm run deploy` are `cf dev` and `cf deploy`. The READMEs and the docs show the same setup.
+- The READMEs name the props as Embed Editor 5 does: `enableMcp`, `mcpRelay` and `onMcpLink`, where they named `enableAgent`, `agentRelay` and `onAgentLink`. The relay itself works with both.
 
 ## [0.3.0] - 2026-12-02
 
