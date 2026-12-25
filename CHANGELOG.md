@@ -2,7 +2,7 @@
 
 Every change to `@embededitor/relay`, newest first.
 
-## [Unreleased]
+## [0.3.1] - 2026-12-25
 
 ### Changed
 
