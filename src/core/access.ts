@@ -6,7 +6,7 @@ import linkToken from './link-token.js';
 // integrator's server with agentSessionSecret as its bearer token, which hands the link to its page. Anything else is
 // refused. An Origin is the browser's word: it keeps another site's page from making links from its visitors' browsers,
 // while only the secret proves a server. `*` names every page: a relay open to any site's editor, unless a check of its
-// own stands in front of POST /sessions (the hosted one at agent.embededitor.com takes `*`, then the license's public key)
+// own stands in front of POST /sessions (the hosted one at mcp.embededitor.com takes `*`, then the license's public key)
 
 // an Authorization header of the Bearer scheme, its token captured
 const BEARER = /^Bearer\s+(\S+)$/i;

@@ -4,7 +4,7 @@ The relay of [Embed Editor](https://embededitor.com)'s MCP, to run on your own s
 
 With MCP, your users' own AI agent (Claude, ChatGPT, Codex, Cursor) edits the photo open in your editor. They copy a link from the editor, paste it into their agent with a request ("blur the faces"), and watch each change land. The relay is the small server in between: the editor connects to it, the agent calls it over MCP, and it passes each call to the editor and the answer back. It keeps no photo and no call.
 
-You don't need it to use MCP: every editor links through Embed Editor's relay, at `https://agent.embededitor.com`. Run your own when:
+You don't need it to use MCP: every editor links through Embed Editor's relay, at `https://mcp.embededitor.com`. Run your own when:
 
 - the link and How to Connect must show your own address (a white-label editor);
 - only your signed-in users may make a link;
