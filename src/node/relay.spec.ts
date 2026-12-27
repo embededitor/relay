@@ -56,7 +56,7 @@ describe('src/node/relay', () => {
 	// the editor's socket on the link's token, open, every message it hears kept
 	const openEditor = async (token: string) => {
 		const socket = new WebSocket(`${base.replace('http', 'ws')}/socket`, [
-			'ee-agent',
+			'ee-mcp',
 			token
 		]);
 		let heard: Record<string, unknown>[] = [];
@@ -80,8 +80,8 @@ describe('src/node/relay', () => {
 
 	beforeAll(async () => {
 		const relay = createRelay({
-			agentSessionSecret: secret,
 			allowedOrigins: ['https://shop.example.com'],
+			mcpSessionSecret: secret,
 			publicOrigin: null
 		});
 
@@ -247,7 +247,7 @@ describe('src/node/relay', () => {
 				`${base}/link#${token}`,
 				[{ text: '{"width":3000}', type: 'text' }],
 				[
-					{ type: 'AGENT_CONNECTED' },
+					{ type: 'MCP_CONNECTED' },
 					{
 						id: expect.any(String),
 						input: {},

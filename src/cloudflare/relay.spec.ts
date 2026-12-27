@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AGENT_GUIDE } from '../core/constants.js';
+import { MCP_GUIDE } from '../core/constants.js';
 import cloudflare, { EditorSession } from './relay.js';
 
 // The Worker and its Durable Object on a stand-in of the runtime: the object's storage and alarm kept in memory, its
@@ -9,8 +9,8 @@ import cloudflare, { EditorSession } from './relay.js';
 // alone, tried against `cf dev`
 
 const SETTINGS = {
-	agentSessionSecret: null,
 	allowedOrigins: ['https://shop.example.com'],
+	mcpSessionSecret: null,
 	publicOrigin: null
 };
 
@@ -237,7 +237,7 @@ describe('src/cloudflare/relay', () => {
 			]).toEqual([
 				1,
 				{
-					content: [{ text: `${AGENT_GUIDE}\n\n[]`, type: 'text' }],
+					content: [{ text: `${MCP_GUIDE}\n\n[]`, type: 'text' }],
 					isError: false
 				},
 				{

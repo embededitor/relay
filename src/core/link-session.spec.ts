@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AGENT_GUIDE } from './constants.js';
+import { MCP_GUIDE } from './constants.js';
 import linkSession from './link-session.js';
 import type { LinkSession, SessionHost, SessionRecord } from './types.js';
 
@@ -190,7 +190,7 @@ describe('src/core/link-session', () => {
 					res
 				]).toEqual([
 					[{ code: 4001, reason: 'REPLACED' }],
-					[{ type: 'AGENT_CONNECTED' }],
+					[{ type: 'MCP_CONNECTED' }],
 					null,
 					{
 						content: [{ text: '{"width":3000}', type: 'text' }],
@@ -425,7 +425,7 @@ describe('src/core/link-session', () => {
 					{
 						content: [
 							{
-								text: `${AGENT_GUIDE}\n\n## When you annotate\n\n${JSON.stringify(COMMANDS)}`,
+								text: `${MCP_GUIDE}\n\n## When you annotate\n\n${JSON.stringify(COMMANDS)}`,
 								type: 'text'
 							}
 						],
@@ -434,7 +434,7 @@ describe('src/core/link-session', () => {
 					{
 						content: [
 							{
-								text: `${AGENT_GUIDE}\n\n${JSON.stringify(COMMANDS)}`,
+								text: `${MCP_GUIDE}\n\n${JSON.stringify(COMMANDS)}`,
 								type: 'text'
 							}
 						],
@@ -443,7 +443,7 @@ describe('src/core/link-session', () => {
 					{
 						content: [
 							{
-								text: `${AGENT_GUIDE}\n\n${JSON.stringify(COMMANDS)}`,
+								text: `${MCP_GUIDE}\n\n${JSON.stringify(COMMANDS)}`,
 								type: 'text'
 							}
 						],
@@ -469,7 +469,7 @@ describe('src/core/link-session', () => {
 				await session.list();
 				await session.list();
 
-				expect(socket.heard()).toEqual([{ type: 'AGENT_CONNECTED' }]);
+				expect(socket.heard()).toEqual([{ type: 'MCP_CONNECTED' }]);
 			});
 		});
 
@@ -897,7 +897,7 @@ describe('src/core/link-session', () => {
 
 				expect([socket.heard(), done, late]).toEqual([
 					[
-						{ type: 'AGENT_CONNECTED' },
+						{ type: 'MCP_CONNECTED' },
 						{
 							id: expect.any(String),
 							input: { steps: 1 },

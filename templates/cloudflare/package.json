@@ -7,7 +7,7 @@
 		"dev": "cf dev"
 	},
 	"dependencies": {
-		"@embededitor/relay": "^0.3.0"
+		"@embededitor/relay": "^0.4.0"
 	},
 	"devDependencies": {
 		"cf": "^1.1.0",

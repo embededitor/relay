@@ -4,11 +4,11 @@ import callResult from './call-result.js';
 import json from './json.js';
 import type { EditorSocket, SessionHost, SessionRecord } from './types.js';
 import {
-	AGENT_GUIDE,
 	CALL_TIMEOUT,
 	ENDED_KEPT,
 	LINK_LIFETIME,
 	MAX_COMMANDS,
+	MCP_GUIDE,
 	RECONNECT_GRACE,
 	SOCKET_STALE
 } from './constants.js';
@@ -19,7 +19,7 @@ import type {
 	ToolContent
 } from './wire.js';
 
-// One agent link's session, the same on every platform: the editor's socket (one at a time), the commands it offers,
+// One MCP link's session, the same on every platform: the editor's socket (one at a time), the commands it offers,
 // whether an agent called with it, the calls on their way, and its end: the person's Disconnect, the link's lifetime, or
 // the tab gone past RECONNECT_GRACE. No MCP session holds the link: every call carries it, so any agent with the link
 // drives the editor. Its record lives in memory and is saved through the platform's host (SessionHost) at each change,
@@ -100,7 +100,7 @@ const create = <Socket extends EditorSocket>({
 		log('[session] editor socket opened');
 
 		if (connected) {
-			tell(socket, { type: 'AGENT_CONNECTED' });
+			tell(socket, { type: 'MCP_CONNECTED' });
 		}
 	};
 
@@ -251,7 +251,7 @@ const create = <Socket extends EditorSocket>({
 
 		// a record saved before the relay kept the editor's text has none
 		const text = _.compact([
-			AGENT_GUIDE,
+			MCP_GUIDE,
 			session.guide,
 			session.commands
 		]).join('\n\n');
@@ -290,7 +290,7 @@ const create = <Socket extends EditorSocket>({
 		record = { ...record, connected: true };
 		await host.save(record);
 		log('[session] agent connected');
-		send({ type: 'AGENT_CONNECTED' });
+		send({ type: 'MCP_CONNECTED' });
 	};
 
 	// a new link's session, living LINK_LIFETIME, waiting RECONNECT_GRACE for its editor's socket

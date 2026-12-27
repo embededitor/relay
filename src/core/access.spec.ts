@@ -5,8 +5,8 @@ import access from './access.js';
 describe('src/core/access', () => {
 	describe('read', () => {
 		const settings = {
-			agentSessionSecret: '3f'.repeat(32),
-			allowedOrigins: ['http://localhost:5173', 'http://localhost:5290']
+			allowedOrigins: ['http://localhost:5173', 'http://localhost:5290'],
+			mcpSessionSecret: '3f'.repeat(32)
 		};
 
 		it('should let the editor on a page the list names, exactly, under a subdomain pattern or under `*`, create a link, its answer naming that page alone', async () => {
@@ -139,10 +139,10 @@ describe('src/core/access', () => {
 			}
 		});
 
-		it("should let the integrator's server with agentSessionSecret as its bearer create a link, its answer allowing no origin", async () => {
+		it("should let the integrator's server with mcpSessionSecret as its bearer create a link, its answer allowing no origin", async () => {
 			const authorizations = [
-				`Bearer ${settings.agentSessionSecret}`,
-				`bearer ${settings.agentSessionSecret}`
+				`Bearer ${settings.mcpSessionSecret}`,
+				`bearer ${settings.mcpSessionSecret}`
 			];
 
 			for (const authorization of authorizations) {
@@ -159,37 +159,37 @@ describe('src/core/access', () => {
 			}
 		});
 
-		it('should refuse a wrong bearer, and every bearer with no agentSessionSecret', async () => {
+		it('should refuse a wrong bearer, and every bearer with no mcpSessionSecret', async () => {
 			const cases = [
 				{
-					agentSessionSecret: settings.agentSessionSecret,
-					authorization: 'Bearer wrong'
+					authorization: 'Bearer wrong',
+					mcpSessionSecret: settings.mcpSessionSecret
 				},
 				{
-					agentSessionSecret: settings.agentSessionSecret,
-					authorization: `Bearer ${settings.agentSessionSecret}0`
+					authorization: `Bearer ${settings.mcpSessionSecret}0`,
+					mcpSessionSecret: settings.mcpSessionSecret
 				},
 				{
-					agentSessionSecret: settings.agentSessionSecret,
-					authorization: `Bearer ${settings.agentSessionSecret.slice(0, -1)}`
+					authorization: `Bearer ${settings.mcpSessionSecret.slice(0, -1)}`,
+					mcpSessionSecret: settings.mcpSessionSecret
 				},
 				{
-					agentSessionSecret: settings.agentSessionSecret,
-					authorization: settings.agentSessionSecret
+					authorization: settings.mcpSessionSecret,
+					mcpSessionSecret: settings.mcpSessionSecret
 				},
 				{
-					agentSessionSecret: settings.agentSessionSecret,
-					authorization: `Basic ${settings.agentSessionSecret}`
+					authorization: `Basic ${settings.mcpSessionSecret}`,
+					mcpSessionSecret: settings.mcpSessionSecret
 				},
-				{ agentSessionSecret: null, authorization: 'Bearer' },
-				{ agentSessionSecret: null, authorization: 'Bearer anything' }
+				{ authorization: 'Bearer', mcpSessionSecret: null },
+				{ authorization: 'Bearer anything', mcpSessionSecret: null }
 			];
 
-			for (const { agentSessionSecret, authorization } of cases) {
+			for (const { authorization, mcpSessionSecret } of cases) {
 				const res = await access.read({
 					...settings,
-					agentSessionSecret,
 					authorization,
+					mcpSessionSecret,
 					origin: null
 				});
 
@@ -203,7 +203,7 @@ describe('src/core/access', () => {
 		it('should let the right bearer through from a page the list does not name, its answer still allowing no origin', async () => {
 			const res = await access.read({
 				...settings,
-				authorization: `Bearer ${settings.agentSessionSecret}`,
+				authorization: `Bearer ${settings.mcpSessionSecret}`,
 				origin: 'https://evil.example'
 			});
 

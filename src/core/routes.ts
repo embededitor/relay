@@ -26,7 +26,7 @@ const END_CORS_HEADERS = {
 };
 // what a request that may not make a link is told
 const FORBIDDEN_TEXT =
-	"A link is made by the editor on a page this relay allows (allowedOrigins), or by your server with the relay's secret (Authorization: Bearer <agentSessionSecret>).";
+	"A link is made by the editor on a page this relay allows (allowedOrigins), or by your server with the relay's secret (Authorization: Bearer <mcpSessionSecret>).";
 // the body of POST /sessions/end is a token and a flag: anything far larger is not one, and is not read
 const MAX_END_BODY = 4096;
 // a text answer's type, the one the Fetch standard gives a string body, written out: Node's server (@hono/node-server's
@@ -37,8 +37,8 @@ const TEXT_TYPE = 'text/plain;charset=UTF-8';
 // whether a request may make a link, with the CORS headers its answer carries (for a check of a relay's own in front of
 // POST /sessions, as the hosted relay's public keys)
 const create = ({
-	agentSessionSecret,
 	allowedOrigins,
+	mcpSessionSecret,
 	publicOrigin
 }: RelaySettings) => {
 	const readAccess: ReadAccess = req => {
@@ -46,9 +46,9 @@ const create = ({
 		const origin = req.headers.get('origin');
 
 		return access.read({
-			agentSessionSecret,
 			allowedOrigins,
 			authorization,
+			mcpSessionSecret,
 			origin
 		});
 	};
@@ -168,9 +168,9 @@ const linkPage = (address: string): string => {
 
 	return [
 		'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-		'<title>Embed Editor agent link</title>',
+		'<title>Embed Editor MCP link</title>',
 		'<body style="background:#111;color:#eee;font:16px/1.5 system-ui,sans-serif;margin:0;padding:32px;max-width:640px">',
-		'<h1 style="font-size:20px">This is an Embed Editor agent link</h1>',
+		'<h1 style="font-size:20px">This is an Embed Editor MCP link</h1>',
 		`<p>Your agent can't use it yet: add the MCP server <code>${code}</code> to it once, then paste this link again with your request.</p>`,
 		"<p>The agent then edits the photo open in your editor's tab, and you watch it happen there.</p>",
 		'</body></html>'
@@ -243,7 +243,7 @@ const route = async ({
 	return textResponse({ headers: {}, status: 404, text: 'Not found' });
 };
 
-// the token of the editor's socket: an upgrade (RFC 6455's Upgrade token in any case), with the subprotocols ee-agent and
+// the token of the editor's socket: an upgrade (RFC 6455's Upgrade token in any case), with the subprotocols ee-mcp and
 // the token, in that order; null for anything else
 const socketToken = (headers: Headers): string | null => {
 	const offered = headers.get('sec-websocket-protocol') ?? '';

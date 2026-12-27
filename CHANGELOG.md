@@ -2,6 +2,14 @@
 
 Every change to `@embededitor/relay`, newest first.
 
+## [0.4.0] - 2026-12-27
+
+### Changed
+
+- The setting is `mcpSessionSecret`, and `MCP_SESSION_SECRET` in the templates' environment, where it was `agentSessionSecret` and `AGENT_SESSION_SECRET`. Rename yours when you update.
+- The editor's socket goes by `ee-mcp`, where it was `ee-agent`: this version pairs with Embed Editor 5.1.3 and later, and 0.3.1 with the ones before it.
+- The page a link opens in a browser calls it an Embed Editor MCP link.
+
 ## [0.3.1] - 2026-12-25
 
 ### Changed

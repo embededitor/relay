@@ -115,7 +115,7 @@ const live = (socket: WebSocket): boolean => {
 	return socket.readyState === WebSocket.OPEN;
 };
 
-// One agent link: its session (link-session) on the object's storage, created again from its record each time the object
+// One MCP link: its session (link-session) on the object's storage, created again from its record each time the object
 // wakes, before any event reaches it
 class EditorSession extends DurableObject<unknown> {
 	#session!: LinkSession<WebSocket>;

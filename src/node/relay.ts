@@ -42,7 +42,7 @@ const createRelay = (settings: RelaySettings) => {
 	const app = new Hono();
 	const links = memoryLinks();
 	const routes = relayRoutes.create(settings);
-	// the editor's sockets: the subprotocol ee-agent echoed, as a browser requires, and up to MAX_MESSAGE a message
+	// the editor's sockets: the subprotocol ee-mcp echoed, as a browser requires, and up to MAX_MESSAGE a message
 	const wss = new WebSocketServer({
 		handleProtocols: () => {
 			return SOCKET_PROTOCOL;

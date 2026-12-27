@@ -12,12 +12,12 @@ type LinkSession<Socket extends EditorSocket> = ReturnType<
 >;
 // the relay's settings, as you pass them to createRelay, on every platform
 type RelaySettings = {
-	// what your backend sends as `Authorization: Bearer <secret>` to make a link (openssl rand -hex 32, kept in your own
-	// secret store); null, no backend makes one
-	agentSessionSecret: string | null;
 	// the pages whose editor may make its own link: exact origins (https://shop.example.com), every subdomain of a domain
 	// (https://*.shop.example.com, never the domain itself), or '*' for every page; none, no page makes one
 	allowedOrigins: string[];
+	// what your backend sends as `Authorization: Bearer <secret>` to make a link (openssl rand -hex 32, kept in your own
+	// secret store); null, no backend makes one
+	mcpSessionSecret: string | null;
 	// the origin the links, the MCP server's instructions and its tools' example link name (https://agent.shop.example.com);
 	// null, the one each request came in on. Set it behind a proxy or a TLS terminator
 	publicOrigin: string | null;

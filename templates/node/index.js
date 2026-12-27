@@ -3,7 +3,7 @@ import { createRelay } from '@embededitor/relay';
 // Embed Editor's MCP relay on Node. Set its three settings (README.md), then deploy
 const relay = createRelay({
 	// what your backend sends as `Authorization: Bearer <secret>` to make a link; null, no backend makes one
-	agentSessionSecret: null,
+	mcpSessionSecret: null,
 	// the pages whose editor makes its own link: your editor's origin, as the address bar shows it
 	allowedOrigins: ['https://shop.example.com'],
 	// the address the links name, your relay's public HTTPS address; null, the one each request came in on

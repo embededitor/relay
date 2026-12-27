@@ -31,7 +31,7 @@ The Node entry's dependencies (Hono, its Node server, `ws` and its types, which 
 import { createRelay } from '@embededitor/relay';
 
 const relay = createRelay({
-	agentSessionSecret: null,
+	mcpSessionSecret: null,
 	allowedOrigins: ['https://shop.example.com'],
 	publicOrigin: 'https://agent.shop.example.com'
 });
@@ -51,7 +51,7 @@ Then:
 import { createRelay, EditorSession } from '@embededitor/relay/cloudflare';
 
 const relay = createRelay({
-	agentSessionSecret: null,
+	mcpSessionSecret: null,
 	allowedOrigins: ['https://shop.example.com'],
 	publicOrigin: null
 });
@@ -76,7 +76,7 @@ export default defineConfig({
 		compatibilityDate: '2026-10-12',
 		entrypoint,
 		exports: { EditorSession: exports.durableObject({ storage: 'sqlite' }) },
-		name: 'shop-agent-relay'
+		name: 'shop-mcp-relay'
 	}
 });
 ```
@@ -102,10 +102,10 @@ The buttons start from the templates in the public repository, [`embededitor/rel
 | Setting | What it does |
 |---|---|
 | `allowedOrigins` | The pages whose editor makes its own link: an exact origin (`'https://shop.example.com'`), every subdomain of a domain (`'https://*.shop.example.com'`, not the domain itself), or `'*'` for every page. `[]`: no page makes one. |
-| `agentSessionSecret` | A secret your backend sends as `Authorization: Bearer <secret>` to make a link for a signed-in user, so no page makes one on its own. A value from `openssl rand -hex 32`, kept in your secret store, never in git or a page. `null`: no backend makes one. |
+| `mcpSessionSecret` | A secret your backend sends as `Authorization: Bearer <secret>` to make a link for a signed-in user, so no page makes one on its own. A value from `openssl rand -hex 32`, kept in your secret store, never in git or a page. `null`: no backend makes one. |
 | `publicOrigin` | The address the links name, the one your users' browsers and agents reach. `null`: the address each request came in on. Set it behind a proxy, or when your backend calls the relay on an internal address. |
 
-With no page in `allowedOrigins` and no `agentSessionSecret`, the relay makes no link. With `'*'`, any site's editor makes one through your relay, and each link holds a Durable Object on Cloudflare, or memory on Node, until it ends. The relay counts no requests: if you open it to every page, put a check of your own in front of `POST /sessions` (`relay.access` and `readJson` are for that), or a rate limit at your proxy or host.
+With no page in `allowedOrigins` and no `mcpSessionSecret`, the relay makes no link. With `'*'`, any site's editor makes one through your relay, and each link holds a Durable Object on Cloudflare, or memory on Node, until it ends. The relay counts no requests: if you open it to every page, put a check of your own in front of `POST /sessions` (`relay.access` and `readJson` are for that), or a rate limit at your proxy or host.
 
 For links made by your backend, for signed-in users only, with the editor's `onMcpLink`, see [Only Signed-In Users](https://docs.embededitor.com/mcp/relay#only-signed-in-users).
 
@@ -117,7 +117,7 @@ On Node, `createRelay` also gives the relay's [Hono](https://hono.dev) app and t
 import { createRelay } from '@embededitor/relay';
 import { serve } from '@hono/node-server';
 
-const { app, websocket } = createRelay({ agentSessionSecret: null, allowedOrigins: ['https://shop.example.com'], publicOrigin: null });
+const { app, websocket } = createRelay({ mcpSessionSecret: null, allowedOrigins: ['https://shop.example.com'], publicOrigin: null });
 
 serve({ fetch: app.fetch, port: 8788, websocket });
 ```

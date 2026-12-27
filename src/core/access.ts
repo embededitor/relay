@@ -3,7 +3,7 @@ import _ from 'lodash';
 import linkToken from './link-token.js';
 
 // Who may make a link (POST /sessions): the editor on a page allowedOrigins names, which makes its own, or the
-// integrator's server with agentSessionSecret as its bearer token, which hands the link to its page. Anything else is
+// integrator's server with mcpSessionSecret as its bearer token, which hands the link to its page. Anything else is
 // refused. An Origin is the browser's word: it keeps another site's page from making links from its visitors' browsers,
 // while only the secret proves a server. `*` names every page: a relay open to any site's editor, unless a check of its
 // own stands in front of POST /sessions (the hosted one at mcp.embededitor.com takes `*`, then the license's public key)
@@ -96,22 +96,22 @@ const originAllowed = ({
 };
 
 // whether a request may make a link, on the relay's settings, and the CORS headers its answer carries: the page's own
-// origin where allowedOrigins names it, nothing that lets any other page read the answer; with no agentSessionSecret no
+// origin where allowedOrigins names it, nothing that lets any other page read the answer; with no mcpSessionSecret no
 // backend makes a link
 const read = async ({
-	agentSessionSecret,
 	allowedOrigins,
 	authorization,
+	mcpSessionSecret,
 	origin
 }: {
-	agentSessionSecret: string | null;
 	allowedOrigins: string[];
 	authorization: string | null;
+	mcpSessionSecret: string | null;
 	origin: string | null;
 }): Promise<{ allowed: boolean; headers: Record<string, string> }> => {
 	const pageAllowed = originAllowed({ entries: allowedOrigins, origin });
 	const [, bearer = ''] = BEARER.exec(authorization ?? '') ?? [];
-	const serverAllowed = await matches({ bearer, secret: agentSessionSecret });
+	const serverAllowed = await matches({ bearer, secret: mcpSessionSecret });
 	const headers: Record<string, string> = { vary: 'origin' };
 
 	if (pageAllowed && origin) {

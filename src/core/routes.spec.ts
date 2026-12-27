@@ -7,8 +7,8 @@ import type { Sessions } from './types.js';
 
 const secret = 's'.repeat(64);
 const settings = {
-	agentSessionSecret: secret,
 	allowedOrigins: ['https://shop.example.com'],
+	mcpSessionSecret: secret,
 	publicOrigin: null
 };
 const token = 'k'.repeat(43);
@@ -183,10 +183,10 @@ describe('src/core/routes', () => {
 				});
 				const routes = relayRoutes.create(settings);
 				const cases = [
-					{ protocols: `ee-agent, ${token}`, upgrade: 'websocket' },
-					{ protocols: `ee-agent,${token}`, upgrade: 'WebSocket' },
-					{ protocols: `ee-agent, ${token}`, upgrade: 'h2c' },
-					{ protocols: `ee-agent, x#${token}`, upgrade: 'websocket' },
+					{ protocols: `ee-mcp, ${token}`, upgrade: 'websocket' },
+					{ protocols: `ee-mcp,${token}`, upgrade: 'WebSocket' },
+					{ protocols: `ee-mcp, ${token}`, upgrade: 'h2c' },
+					{ protocols: `ee-mcp, x#${token}`, upgrade: 'websocket' },
 					{ protocols: `chat, ${token}`, upgrade: 'websocket' }
 				];
 				let answers: { status: number; text: string }[] = [];
@@ -247,7 +247,7 @@ describe('src/core/routes', () => {
 						{
 							status: res.status,
 							title: text.includes(
-								'<title>Embed Editor agent link</title>'
+								'<title>Embed Editor MCP link</title>'
 							),
 							type: res.headers.get('content-type')
 						}
